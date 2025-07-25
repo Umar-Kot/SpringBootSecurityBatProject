@@ -1,0 +1,33 @@
+<head>
+    <link rel="stylesheet" th:href="@{/css/login_page.css}">
+</head>
+<form th:action="@{registration}" method="post" th:object="${user}">
+    <!-- Email -->
+    <label>Email: </label>
+    <input type="text" th:field="*{email}" />
+    <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red"></div>
+    <br><br>
+
+    <!-- Password -->
+    <label>Password: </label>
+    <input type="password" th:field="*{password}" />
+    <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color: red"></div>
+    <br><br>
+
+    <!-- Name -->
+    <label>Name: </label>
+    <input type="text" th:field="*{name}" />
+    <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red"></div>
+    <br><br>
+
+    <!-- Age -->
+    <label>Age: </label>
+    <input type="number" th:field="*{age}" />
+    <div th:if="${#fields.hasErrors('age')}" th:errors="*{age}" style="color: red"></div>
+    <br><br>
+
+    <!-- CSRF -->
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+    <button type="submit">Register</button>
+</form>

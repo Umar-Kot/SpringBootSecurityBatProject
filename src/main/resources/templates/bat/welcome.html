@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+    <style>
+        body {
+            background-image: url("/image/welcome_page.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: top;
+            text-align: center;
+        }
+        p {
+            font-size: 65px;
+            color: black;
+            display: inline;
+            margin: 0;
+            padding: 0;
+            text-shadow: 2px 2px 4px rgba(50,0,0,0.5);
+            transition: color 1s ease;
+        }
+
+        p:hover {
+            color: crimson;
+        }
+
+        .top-left-link {
+            position: fixed;
+            top: auto;
+            right: 10px;
+            font-size: 20px;
+            color: crimson;
+            text-decoration: none;
+        }
+
+        .top-left-link:hover {
+            text-decoration: underline;
+        }
+
+        .center-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 200px;
+        }
+        /* Стиль кнопок */
+        .link-button {
+            font-size: 20px;
+            color: black;
+            background-color: crimson;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            margin: 15px;
+            transition: all 1.5s ease;
+            box-shadow: 2px 2px 10px rgba(50,0,0,0.3);
+        }
+
+        .link-button:hover {
+            background-color: darkred;
+            transform: scale(1.05);
+        }
+        h1 {
+            font-size: 30px;
+            color: black;
+            text-shadow: 2px 2px 5px rgba(100,0,0,0.5);
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<p>Welcome</p>
+
+<a th:href="@{/bat_protocol}" class="top-left-link">Open BatProject Protocol</a>
+
+<div class="center-container">
+    <h1>Authentication Protocol</h1>
+    <a th:href="@{/registration}" class="link-button">Sign up</a>
+    <a th:href="@{/login}" class="link-button">Log in</a>
+</div>
+
+</body>
+</html>

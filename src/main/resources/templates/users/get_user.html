@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Details</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/reconstruction.css}" />
+</head>
+<body>
+
+<h2>User Details</h2>
+
+<p><strong>ID: </strong> <span th:text="${user.id}">Id</span></p>
+<p><strong>Name: </strong> <span th:text="${user.name}">Name</span></p>
+<p><strong>Email: </strong> <span th:text="${user.email}">Email</span></p>
+<p><strong>Age: </strong> <span th:text="${user.age}">Age</span></p>
+<p><strong>Roles:</strong> <span th:each="role : ${user.roles}" th:text="${role.name}"></span></p>
+<p><strong>Created at:</strong> <span th:text="${user.createdAt}">2025-07-21</span></p>
+
+<br>
+<a th:href="@{/users}">Back to all users</a>
+<form th:action="@{/logout}" method="post">
+    <input type="submit" value="Logout"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Roles</title>
+    <link rel="stylesheet" th:href="@{/css/reconstruction.css}" />
+</head>
+<body>
+<h2>Roles Management</h2>
+
+<form th:action="@{/admin/roles/add}" method="post">
+    <label>New Role Name: </label>
+    <input type="text" name="roleName" />
+    <button type="submit">Add Role</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="role : ${roles}">
+        <td th:text="${role.id}"></td>
+        <td th:text="${role.name}"></td>
+        <td>
+            <form th:action="@{'/admin/roles/' + ${role.id} + '/delete'}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<a th:href="@{/admin}">Back to Dashboard</a>
+</body>
+</html>

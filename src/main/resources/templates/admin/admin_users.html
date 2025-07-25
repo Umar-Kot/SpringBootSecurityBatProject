@@ -1,0 +1,59 @@
+<!-- templates/admin/users.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Members of BatProject</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/reconstruction.css}" />
+</head>
+<body>
+
+<h2>All Registered Users</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td>
+            <a th:href="@{'/admin/user/' + ${user.id}}" th:text="${user.name}"></a>
+        </td>
+        <td th:text="${user.email}"></td>
+        <td th:text="${user.age}"></td>
+        <td th:text="${user.roles}"></td>
+        <td>
+            <form th:action="@{'/admin/user/' + ${user.id} + '/update'}" method="get" style="display:inline;">
+                <button type="submit">Update</button>
+            </form>
+            <form th:action="@{'/admin/user/' + ${user.id} + '/delete'}" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+            <div class="dropdown">
+                <button class="assign-btn">Assign Role ▼</button>
+                <div class="dropdown-content">
+                    <form th:action="@{/admin/assign_role}" method="post">
+                        <input type="hidden" name="user_id" th:value="${user.id}" />
+                        <input type="hidden" name="role_id" value="1" />
+                        <button type="submit">ADMIN</button>
+                    </form>
+                    <form th:action="@{/admin/assign_role}" method="post">
+                        <input type="hidden" name="user_id" th:value="${user.id}" />
+                        <input type="hidden" name="role_id" value="2" />
+                        <button type="submit">USER</button>
+                    </form>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/admin}">Back to the Administrators Dashboard</a><br>
+<a th:href="@{/admin/users/deleted}">Deleted users protocol</a>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <link rel="stylesheet" th:href="@{/css/reconstruction.css}" />
+</head>
+<body>
+<h2>User Profile</h2>
+<p><strong>ID:</strong> <span th:text="${user.id}"></span></p>
+<p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+<p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+<p><strong>Age:</strong> <span th:text="${user.age}"></span></p>
+<p><strong>Roles:</strong>
+    <span th:each="role : ${roles}" th:text="${role.name} + ' '"></span>
+</p>
+<p><strong>Registered:</strong> <span th:text="${registrationDate}"></span></p>
+<p><strong>Deleted:</strong> <span th:text="${deletionDate}"></span></p>
+<!--<p><strong>Photo:</strong> <img th:src="@{${photoUrl}}" alt="Profile Photo" width="100"/></p>-->
+
+<form th:action="@{'/admin/user/' + ${user.id} + '/update'}" method="get">
+    <button type="submit">Update</button>
+</form>
+<form th:action="@{'/admin/user/' + ${user.id} + '/delete'}" method="post">
+    <button type="submit">Delete</button>
+</form>
+<br>
+<a th:href="@{/admin/users}">Back to list</a>
+</body>
+</html>

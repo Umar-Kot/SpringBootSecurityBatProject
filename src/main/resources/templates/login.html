@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Authentication page</title>
+    <link rel="stylesheet" th:href="@{/css/login_page.css}">
+    <style>
+        .center-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 200px;
+        }
+        /* Стиль кнопок */
+        .link-button {
+            font-size: 20px;
+            color: black;
+            background-color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            margin: 15px;
+            transition: all 1.5s ease;
+            box-shadow: 2px 2px 10px rgba(50,0,0,0.3);
+        }
+
+        .link-button:hover {
+            background-color: snow;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+<form th:action="@{/login}" method="post">
+    <label for="email">Login: </label>
+    <input type="text" name="email" id="email" placeholder="Email" required />
+    <br><br>
+    <label for="password">Password: </label>
+    <input type="password" id="password" name="password" placeholder="Password" required />
+    <br><br>
+    <button type="submit">Access</button><br>
+    <div th:if="${param.error}" style="color: red">Access declined. Follow the Protocol</div>
+
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+    <div class="center-container">
+        <a th:href="@{/registration}" class="link-button">Sign up</a>
+    </div>
+
+</form>
+</body>
+</html>

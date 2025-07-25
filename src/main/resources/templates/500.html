@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>System Alert - Batcomputer</title>
+    <link rel="stylesheet" th:href="@{/css/reconstruction.css}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #000000, #0c0c0c);
+            color: #00ffe1;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .error-wrapper {
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 40px #00ffee;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 10px #00ffe1;
+            }
+            50% {
+                box-shadow: 0 0 30px #00ffe1;
+            }
+            100% {
+                box-shadow: 0 0 10px #00ffe1;
+            }
+        }
+
+        .bat-logo {
+            width: 100px;
+            filter: drop-shadow(0 0 10px #00ffee);
+            animation: flicker 1.5s infinite;
+            margin-bottom: 25px;
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+            }
+            20%, 24%, 55% {
+                opacity: 0;
+            }
+        }
+
+        h1 {
+            font-size: 4em;
+            color: #ff0044;
+            text-shadow: 0 0 15px #ff0044;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        p {
+            font-size: 1.2em;
+            color: #ccc;
+            margin: 20px 0;
+        }
+
+        .back-home {
+            padding: 12px 30px;
+            border: 2px solid #00ffe1;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #00ffe1;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-home:hover {
+            background-color: #00ffe1;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+<div class="error-wrapper">
+    <audio autoplay>
+        <source src="/sound/alert_sound.mp3.wav" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <img src="/image/bat_symbol.jpg" alt="Bat Logo" class="bat-logo">
+    <h1>⚠ SYSTEM ALERT ⚠</h1>
+    <p>ERROR 500.<br>Access restricted.</p>
+    <a href="/" class="back-home">Back to the Cave</a>
+</div>
+</body>
+</html>
