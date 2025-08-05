@@ -23,7 +23,8 @@ public class UserValidator implements Validator {
     @Override
     public void validate(Object target, Errors errors) {
         User user = (User) target;
-        if (userServiceImpl.findByEmail(user.getEmail()) != null) {
+
+        if (userServiceImpl.userExists(user.getEmail())) {
             errors.rejectValue("email", "", "Email already exists");
         }
         if (user.getPassword() == null || user.getPassword().length() < 6) {

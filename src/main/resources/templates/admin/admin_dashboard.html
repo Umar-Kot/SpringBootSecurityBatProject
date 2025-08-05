@@ -4,13 +4,23 @@
     <meta charset="UTF-8">
     <title>Administrator's dashboard</title>
   <link rel="stylesheet" th:href="@{/css/reconstruction.css}"/>
+    <style>
+        h2 {
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-<h2>Administrator's dashboard</h2>
+<h2>Welcome back, Master Bruce</h2>
 <u1>
-  <li><a th:href="@{/admin/users}">Users Managing Protocol</a></li>
-  <li><a th:href="@{/admin/roles}">Roles Managing Protocol</a></li>
-<!--  <li><a th:href="@{/admin/audit}">Audit Log Protocol</a></li>-->
+  <li><a th:href="@{/admin/users}">Access to the Users Managing Protocol</a></li>
 </u1>
+<div style="position: fixed; bottom: 10px; right: 10px; " >
+    <form th:action="@{/logout}" method="post" style="display: inline;">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+    <button type="submit">Logout</button>
+</form>
+</div>
+
 </body>
 </html>

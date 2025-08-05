@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0f0f0f;
+    background-image: url('../image/bat_login_page.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+    animation: bgFadeIn 1.5s ease-in-out;
+}
+
+h2 {
+    color: #f1c40f; /* неоново-жёлтый */
+    text-align: center;
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    animation: neon-glow 2s infinite alternate;
+}
+
+.register-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.register-form {
+    background: rgba(20, 20, 20, 0.9);
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.05), 0 0 40px rgba(255, 255, 0, 0.15);
+    width: 400px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #cccccc;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    background-color: #111;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #f0f0f0;
+    font-size: 14px;
+    transition: border 0.3s ease;
+}
+
+input:focus {
+    border: 1px solid #ffcc00;
+    outline: none;
+    box-shadow: 0 0 5px #ffcc00;
+}
+
+button[type="submit"] {
+    background: #ffcc00;
+    color: #111;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px #ffcc00aa;
+}
+
+button:hover {
+    background: #ffe066;
+    box-shadow: 0 0 15px #ffcc00cc, 0 0 30px #ffcc00aa;
+}
+
+/*div[th\\:errors] {*/
+/*    font-size: 12px;*/
+/*    color: #ff4444;*/
+/*    margin-top: -15px;*/
+/*    margin-bottom: 10px;*/
+/*}*/

@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <title>Edit User</title>
-    <link rel="stylesheet" th:href="@{/css/reconstruction.css}" />
+    <link rel="stylesheet" th:href="@{/css/admin_user_update.css}" />
 </head>
 <body>
 <h2>Update User</h2>
 
-<form th:action="@{'/admin/user/' + ${user.id} + '/update'}"
+<form th:action="@{'/admin/user/update'}"
       th:object="${user}" method="post">
 
     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+    <input type="hidden" th:field="*{id}" />
 
     <table>
         <tr>
@@ -30,6 +31,7 @@
             <td><label for="password">Password: </label></td>
             <td><input type="password" th:field="*{password}" id="password" /></td>
         </tr>
+
 
         <tr>
         <tr>

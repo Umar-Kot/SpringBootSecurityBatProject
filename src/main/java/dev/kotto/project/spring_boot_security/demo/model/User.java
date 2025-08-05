@@ -5,35 +5,36 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
-@Data
+@Entity
 @Builder
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     @NotEmpty(message = "Confirmation required")
     @Size(min = 1, max = 20, message = "Invalid request")
     private String name;
 
+    @Column(unique = true)
     @NotEmpty(message = "Confirmation required")
     @Email(message = "Follow the Protocol")
     private String email;
 
     @Min(value = 12, message = "Request declined. Toddlers restricted.")
-    private int age;
+    private Integer age;
 
     @NotEmpty(message = "Confirmation required")
     @Size(min = 6, message = "Invalid request. Password is too short.")
@@ -47,9 +48,16 @@ public class User {
     )
     private Set<Role> roles = new HashSet<>();
 
+    @CreationTimestamp
+    @Column(updatable = false)
     private LocalDateTime createdAt;
 
     private LocalDateTime deletedAt;
+
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = true)
+    private UserStatus status =  UserStatus.ACTIVE;
 
     @PrePersist
     public void prePersist() {

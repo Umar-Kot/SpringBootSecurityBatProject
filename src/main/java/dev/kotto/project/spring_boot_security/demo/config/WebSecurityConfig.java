@@ -1,4 +1,4 @@
-package dev.kotto.project.spring_boot_security.demo.configs;
+package dev.kotto.project.spring_boot_security.demo.config;
 
 import dev.kotto.project.spring_boot_security.demo.repositories.UserRepository;
 import dev.kotto.project.spring_boot_security.demo.security.CustomUserDetailsService;
@@ -31,9 +31,9 @@ public class WebSecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/image/bat_login_page.jpg","/css/login_page.css","/image/welcome_page.png","/","/login", "/registration", "/error").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/user").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/css/registration_page.css","/image/bat_login_page.jpg","/css/login_page.css","/image/welcome_page.png","/","/login", "/registration", "/error").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -46,7 +46,7 @@ public class WebSecurityConfig {
                 )
                 .logout(logout -> logout
                 .logoutUrl("/logout")
-                .logoutSuccessUrl("/registration")
+                .logoutSuccessUrl("/login")
                 .permitAll()
         );
         return http.build();

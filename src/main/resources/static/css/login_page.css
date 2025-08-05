@@ -112,3 +112,6 @@ body {
         transform: translateY(0);
     }
 }
+    .register-form label {
+        color: crimson;
+    }

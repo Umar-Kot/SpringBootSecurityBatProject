@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: radial-gradient(circle at top left, #1c1c1c, #000);
+    color: #ff3b3b;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Заголовок страницы */
+h2 {
+    color: #ff3b3b;
+    font-size: 36px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #ff3b3b88;
+    margin-bottom: 10px;
+    animation: flicker 3s infinite alternate;
+}
+
+/* Подзаголовок: ID */
+h4 {
+    color: #ff8080;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* Основная форма редактирования */
+form.edit-form {
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 59, 59, 0.4), 0 0 30px rgba(255, 59, 59, 0.2);
+    width: 500px;
+    backdrop-filter: blur(3px);
+    border: 2px solid #ff3b3b;
+    animation: borderGlow 2s infinite alternate;
+}
+
+/* Таблица полей */
+table {
+    width: 100%;
+    border-spacing: 10px;
+}
+
+/* Метки */
+label {
+    font-weight: bold;
+    color: #dddddd;
+    text-shadow: 0 0 3px #990000;
+}
+
+/* Инпуты */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #111;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #f0f0f0;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Подсветка фокуса */
+input:focus {
+    border: 1px solid #ff3b3b;
+    outline: none;
+    box-shadow: 0 0 5px #ff3b3b;
+}
+
+/* Подсветка валидных полей (уже заполненных) */
+input:valid {
+    background-color: #1a1a1a;
+    border-color: #ff5c5c;
+}
+
+/* Кнопка submit */
+button[type="submit"] {
+    width: 100%;
+    background: #ff3b3b;
+    color: black;
+    font-weight: bold;
+    padding: 14px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 12px #ff3b3baa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Hover эффект кнопки */
+button[type="submit"]:hover {
+    background: #ff5c5c;
+    box-shadow: 0 0 20px #ff3b3bcc, 0 0 40px #ff3b3b88;
+}
+
+/* Ссылки */
+a {
+    color: #888;
+    font-size: 14px;
+    margin-top: 20px;
+    display: inline-block;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* Hover эффект ссылки */
+a:hover {
+    color: #ff3b3b;
+    text-shadow: 0 0 6px #ff3b3b;
+}
+
+/* Анимация заголовка */
+@keyframes flicker {
+    0% {
+        opacity: 0.9;
+        text-shadow: 0 0 10px #ff3b3b, 0 0 20px #ff3b3b55;
+    }
+    100% {
+        opacity: 1;
+        text-shadow: 0 0 20px #ff3b3b, 0 0 40px #ff3b3b99;
+    }
+}
+
+/* Анимация неоновой рамки */
+@keyframes borderGlow {
+    from {
+        box-shadow: 0 0 10px #ff3b3b44;
+    }
+    to {
+        box-shadow: 0 0 20px #ff3b3b99;
+    }
+}

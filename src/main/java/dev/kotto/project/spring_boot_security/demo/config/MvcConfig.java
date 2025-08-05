@@ -1,4 +1,4 @@
-package dev.kotto.project.spring_boot_security.demo.configs;
+package dev.kotto.project.spring_boot_security.demo.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;

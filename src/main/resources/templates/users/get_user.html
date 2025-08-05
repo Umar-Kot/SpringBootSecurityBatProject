@@ -3,23 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <title>User Details</title>
-    <link rel="stylesheet" type="text/css" th:href="@{/css/reconstruction.css}" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/user_details.css}" />
 </head>
 <body>
 
-<h2>User Details</h2>
+<a th:href="@{/bat_protocol}" class="back-link">Back to Protocol</a>
 
-<p><strong>ID: </strong> <span th:text="${user.id}">Id</span></p>
-<p><strong>Name: </strong> <span th:text="${user.name}">Name</span></p>
-<p><strong>Email: </strong> <span th:text="${user.email}">Email</span></p>
-<p><strong>Age: </strong> <span th:text="${user.age}">Age</span></p>
-<p><strong>Roles:</strong> <span th:each="role : ${user.roles}" th:text="${role.name}"></span></p>
-<p><strong>Created at:</strong> <span th:text="${user.createdAt}">2025-07-21</span></p>
+<div class="page-content">
+    <h2>User Details</h2>
+    <div class="container">
+        <p><strong>ID:</strong> <span th:text="${user.id}">1</span></p>
+        <p><strong>Name:</strong> <span th:text="${user.name}">Name</span></p>
+        <p><strong>Email:</strong> <span th:text="${user.email}">Email</span></p>
+        <p><strong>Age:</strong> <span th:text="${user.age}">Age</span></p>
+        <p><strong>Roles:</strong>
+            <span th:each="role : ${user.roles}" th:text="${role.name}">ROLE_USER</span>
+        </p>
+        <p><strong>Created at:</strong> <span th:text="${user.createdAt}">2025-07-21</span></p>
 
-<br>
-<a th:href="@{/users}">Back to all users</a>
-<form th:action="@{/logout}" method="post">
-    <input type="submit" value="Logout"/>
-</form>
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <form th:action="@{/logout}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit">Logout</button>
+            </form>
+
+            <form th:action="@{/update}" method="get">
+                <input type="hidden" name="id" th:value="${user.id}" />
+                <button type="submit">Update</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
 </body>
 </html>

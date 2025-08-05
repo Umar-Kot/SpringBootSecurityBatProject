@@ -1,0 +1,131 @@
+/* ======= ОБНОВЛЁННЫЙ БЭТМЕН-НЕОН CSS ======= */
+
+body {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* === ДОБАВЛЕНО: правильное расположение заголовка сверху === */
+h2 {
+    color: #f1c40f; /* неоново-жёлтый */
+    text-align: center;
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    animation: neon-glow 2s infinite alternate;
+}
+
+/* === НЕОНОВАЯ АНИМАЦИЯ === */
+@keyframes neon-glow {
+    0% {
+        text-shadow: 0 0 5px #f1c40f, 0 0 10px #f1c40f;
+    }
+    100% {
+        text-shadow: 0 0 20px #f1c40f, 0 0 30px #f39c12;
+    }
+}
+
+/* === Контейнер формы === */
+.container {
+    background-color: #161b22;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(241, 196, 15, 0.2);
+    max-width: 500px;
+    width: 90%;
+    animation: fade-in 0.8s ease-in-out;
+}
+
+/* === АНИМАЦИЯ ВХОДА === */
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* === Поля ввода === */
+input[type="text"],
+input[type="number"],
+input[type="password"] {
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    padding: 12px;
+    border-radius: 8px;
+    color: #f8f8f8;
+    font-size: 16px;
+    outline: none;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+/* === ДОБАВЛЕНО: анимация при фокусе === */
+input:focus {
+    border: 1px solid #f1c40f;
+    box-shadow: 0 0 10px #f1c40f;
+}
+
+/* === Кнопка === */
+button {
+    background-color: #f1c40f;
+    color: black;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+/* === Реакция на нажатие === */
+button:hover {
+    background-color: #f39c12;
+    transform: scale(1.03);
+    box-shadow: 0 0 15px #f39c12;
+}
+
+/* === SVG-рамка эффекты для полей (дополнительно можно включить) === */
+input {
+    background-image: url('data:image/svg+xml;utf8,<svg fill="none" stroke="%23f1c40f" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px 20px;
+}
+
+/* === ДОБАВЛЕНО: переключение тем (можно активировать JS-ом) === */
+body.dark-theme {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+body.light-theme {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* === Вернуться назад === */
+.back-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #58a6ff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}

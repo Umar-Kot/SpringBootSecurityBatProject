@@ -5,8 +5,8 @@ import lombok.AllArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+
 import java.util.Collection;
-import java.util.stream.Collectors;
 
 @AllArgsConstructor
 public class MyUserDetails implements UserDetails {
@@ -17,7 +17,7 @@ public class MyUserDetails implements UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return user.getRoles().stream()
                 .map(roles -> new SimpleGrantedAuthority("ROLE_" + roles.getName()))
-                .collect(Collectors.toList());
+                .toList();
     }
 
     @Override
@@ -48,8 +48,5 @@ public class MyUserDetails implements UserDetails {
     @Override
     public boolean isAccountNonExpired() {
         return true;
-    }
-    User getUser() {
-        return user;
     }
 }

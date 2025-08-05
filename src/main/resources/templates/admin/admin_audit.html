@@ -1,28 +1,28 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Audit Logs</title>
-    <link rel="stylesheet" th:href="@{/css/reconstruction.css}" />
-</head>
-<body>
-<h2>Audit Log</h2>
-<table border="1">
-    <tr>
-        <th>ID</th>
-        <th>Timestamp</th>
-        <th>User</th>
-        <th>Action</th>
-        <th>Description</th>
-    </tr>
-    <tr th:each="log : ${logs}">
-        <td th:text="${log.id}"></td>
-        <td th:text="${log.timestamp}"></td>
-        <td th:text="${log.userName}"></td>
-        <td th:text="${log.action}"></td>
-        <td th:text="${log.description}"></td>
-    </tr>
-</table>
-<a th:href="@{/admin}">Back to Dashboard</a>
-</body>
-</html>
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org" lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Audit Logs</title>-->
+<!--    <link rel="stylesheet" th:href="@{/css/reconstruction.css}" />-->
+<!--</head>-->
+<!--<body>-->
+<!--<h2>Audit Log</h2>-->
+<!--<table border="1">-->
+<!--    <tr>-->
+<!--        <th>ID</th>-->
+<!--        <th>Timestamp</th>-->
+<!--        <th>User</th>-->
+<!--        <th>Action</th>-->
+<!--        <th>Description</th>-->
+<!--    </tr>-->
+<!--    <tr th:each="log : ${logs}">-->
+<!--        <td th:text="${log.id}"></td>-->
+<!--        <td th:text="${log.timestamp}"></td>-->
+<!--        <td th:text="${log.userName}"></td>-->
+<!--        <td th:text="${log.action}"></td>-->
+<!--        <td th:text="${log.description}"></td>-->
+<!--    </tr>-->
+<!--</table>-->
+<!--<a th:href="@{/admin}">Back to Dashboard</a>-->
+<!--</body>-->
+<!--</html>-->

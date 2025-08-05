@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/bat_project_security
+    username: root
+    password: mrcmiamlit
+
+  jpa:
+    properties:
+      hibernate:
+        hbm2ddl.auto: create
+        show_sql: true
+        format_sql: true
+    open-in-view: true
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    type.descriptor.sql.BasicBinder: TRACE
+
+
+default-user:
+  default-email: ${default-email}
+  default-pass: ${default-pass}

@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public enum Roles {
+public enum RoleName {
     ADMIN,
     USER;
 }

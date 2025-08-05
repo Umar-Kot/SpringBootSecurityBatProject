@@ -1,6 +1,5 @@
 package dev.kotto.project.spring_boot_security.demo.service;
 
-import dev.kotto.project.spring_boot_security.demo.model.Roles;
 import dev.kotto.project.spring_boot_security.demo.model.User;
 import java.util.List;
 
@@ -12,19 +11,17 @@ public interface UserService {
 
     List<User> getDeletedUsers();
 
-    User getUser(int id);
+    User getUser(Long id);
 
     void save(User user);
 
-//    User save(User user);
+    void update(User user);
 
-    void update(int id, User user);
+    void delete(Long id);
 
-    void delete(int id);
+    void softDelete(Long id);
 
-    void softDelete(int id);
+    void restoreUser(Long id);
 
-    void restoreUser(int id);
-
-    void assignRoleToUser(int user_id, int role_id);
+    void assignRoleToUser(Long user_id, Long role_id);
 }
